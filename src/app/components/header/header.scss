@@ -1,0 +1,99 @@
+header {
+  background: linear-gradient(135deg, var(--vermelho-escuro) 0%, var(--azul) 100%);
+  color: white;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+
+  .header-content {
+    max-width: 900px;
+    margin: 0 auto;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: white;
+  }
+
+  nav {
+    display: flex;
+    gap: 4px;
+
+    a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+
+      &:hover {
+        color: white;
+        background: rgba(255,255,255,0.1);
+      }
+
+      &.ativo {
+        color: var(--amarelo);
+        background: rgba(255,203,5,0.15);
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+
+  .logo-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    animation: spin-slow 6s linear infinite;
+  }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: 'Inter', sans-serif;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    background: rgba(255,255,255,0.25);
+  }
+}

@@ -1,0 +1,266 @@
+.home {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+
+  @media (max-width: 640px) {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .hero-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(204,0,0,0.08);
+      color: var(--vermelho);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      width: fit-content;
+
+      @media (max-width: 640px) {
+        margin: 0 auto;
+      }
+    }
+
+    h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 1.4rem;
+      color: var(--vermelho);
+      line-height: 1.7;
+    }
+
+    p {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.7;
+    }
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    @media (max-width: 640px) {
+      justify-content: center;
+    }
+  }
+
+  .hero-img img {
+    width: 220px;
+    filter: drop-shadow(4px 8px 16px rgba(0,0,0,0.2));
+    animation: float 3s ease-in-out infinite;
+
+    @media (max-width: 640px) {
+      width: 160px;
+    }
+  }
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+  color: white;
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(204,0,0,0.3);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(204,0,0,0.4);
+  }
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--vermelho);
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 2px solid var(--vermelho);
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: var(--vermelho);
+    color: white;
+  }
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border-top: 4px solid var(--vermelho);
+  transition: transform 0.2s;
+
+  &:hover { transform: translateY(-4px); }
+
+  .icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, var(--vermelho), var(--azul));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    color: white;
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: #555;
+    line-height: 1.6;
+  }
+}
+
+.como-funciona {
+  text-align: center;
+
+  h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1rem;
+    color: var(--vermelho);
+    margin-bottom: 40px;
+  }
+
+  .passos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .divisor {
+    font-size: 1.5rem;
+    color: #ccc;
+
+    @media (max-width: 640px) {
+      transform: rotate(90deg);
+    }
+  }
+
+  .passo {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 24px;
+    flex: 1;
+    min-width: 200px;
+    max-width: 260px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+
+    .numero {
+      display: block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 1.4rem;
+      color: #aaaaaa;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 0.85rem;
+    color: #555;
+    line-height: 1.6;
+    }
+  }
+}
+
+.previa {
+  text-align: center;
+
+  h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1rem;
+    color: var(--vermelho);
+    margin-bottom: 32px;
+  }
+
+  .previa-grid {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .previa-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+    width: 130px;
+
+    &:hover { transform: translateY(-4px); }
+
+    img {
+      width: 80px;
+      height: 80px;
+    }
+
+    span {
+      text-transform: capitalize;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--texto);
+    }
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}

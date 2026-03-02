@@ -1,0 +1,80 @@
+<div class="detalhe-page">
+
+  @if (carregando) {
+    <div class="loading">Carregando...</div>
+  }
+
+  @if (!carregando && pokemon) {
+    <div class="detalhe-container">
+
+      <a routerLink="/pokemons" class="btn-voltar">
+        ← Voltar para lista
+      </a>
+
+      <div class="card-principal">
+
+        <div class="lado-imagem" [style.background]="corDoTipo(pokemon.types[0].type.name)">
+          <span class="numero">#{{ pokemon.id }}</span>
+          <img
+            [src]="pokemon.sprites.other['official-artwork'].front_default"
+            [alt]="pokemon.name"
+          />
+          <h1>{{ pokemon.name }}</h1>
+
+          <div class="tipos">
+            @for (t of pokemon.types; track t.type.name) {
+              <span class="badge-tipo" [style.background]="corDoTipo(t.type.name)">
+                {{ t.type.name }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="lado-info">
+
+          <div class="medidas">
+            <div class="medida">
+              <span class="label">Altura</span>
+              <span class="valor">{{ altura }}</span>
+            </div>
+            <div class="medida">
+              <span class="label">Peso</span>
+              <span class="valor">{{ peso }}</span>
+            </div>
+          </div>
+
+          <div class="secao">
+            <h3>Habilidades</h3>
+            <div class="habilidades">
+              @for (h of pokemon.abilities; track h.ability.name) {
+                <span class="badge-habilidade">{{ h.ability.name }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="secao">
+            <h3>Stats</h3>
+            <div class="stats">
+              @for (s of pokemon.stats; track s.stat.name) {
+                <div class="stat">
+                  <div class="stat-header">
+                    <span class="stat-nome">{{ nomeStat(s.stat.name) }}</span>
+                    <span class="stat-valor">{{ s.base_stat }}</span>
+                  </div>
+                  <div class="stat-barra">
+                    <div
+                      class="stat-progresso"
+                      [style.width.%]="porcentagemStat(s.base_stat)"
+                      [style.background]="corDoTipo(pokemon.types[0].type.name)"
+                    ></div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  }
+</div>

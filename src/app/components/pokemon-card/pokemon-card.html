@@ -1,0 +1,10 @@
+<div class="card">
+  <div class="card-img">
+    <img [src]="imagem" [alt]="nome" loading="lazy" />
+  </div>
+  <div class="card-body">
+    <span class="numero">#{{ index }}</span>
+    <p class="nome">{{ nome }}</p>
+    <button class="btn-detalhes" (click)="aoClicar()">Ver detalhes →</button>
+  </div>
+</div>

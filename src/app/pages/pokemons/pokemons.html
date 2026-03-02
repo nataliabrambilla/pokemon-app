@@ -1,0 +1,92 @@
+<div class="pokemons-page">
+  <div class="page-header">
+    <h2>Pokémon App</h2>
+    <p>{{ totalPokemons }} pokémons encontrados — página {{ paginaAtual }} de {{ totalPaginas }}</p>
+  </div>
+
+  <div class="busca-container">
+    <div class="busca-input-wrapper">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="icone-busca">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+      </svg>
+      <input
+        type="text"
+        [(ngModel)]="termoBusca"
+        (ngModelChange)="aoBuscar()"
+        placeholder="Buscar pokémon pelo nome..."
+        class="busca-input"
+      />
+      @if (termoBusca) {
+        <button class="btn-limpar" (click)="limparBusca()">✕</button>
+      }
+    </div>
+  </div>
+
+  @if (carregando) {
+    <div class="loading">
+      <p>Carregando pokémons...</p>
+    </div>
+  }
+
+  @if (erroBusca) {
+    <div class="erro-busca">
+      <p>{{ erroBusca }}</p>
+      <button (click)="limparBusca()">Voltar para listagem</button>
+    </div>
+  }
+
+  @if (pokemonSelecionadoNome) {
+    <div class="selecionado">
+      ✅ Você selecionou: <strong>{{ pokemonSelecionadoNome }}</strong>
+    </div>
+  }
+
+  @if (!carregando && !erroBusca) {
+    <div class="grid">
+      @for (pokemon of pokemons; track pokemon.nome) {
+        <app-pokemon-card
+          [nome]="pokemon.nome"
+          [imagem]="pokemon.imagem"
+          [index]="pokemon.index"
+          (pokemonSelecionado)="aoSelecionarPokemon($event)"
+        />
+      }
+    </div>
+
+    @if (!termoBusca) {
+      <div class="paginacao">
+        <button
+          (click)="irParaPagina(paginaAtual - 1)"
+          [disabled]="paginaAtual === 1"
+          aria-label="Página anterior"
+          class="btn-nav">
+          ← Anterior
+        </button>
+
+        <div class="numeros">
+          @for (pagina of paginas; track $index) {
+            @if (pagina === '...') {
+              <span class="reticencias">...</span>
+            } @else {
+              <button
+                (click)="irParaPagina(+pagina)"
+                [class.ativo]="pagina === paginaAtual"
+                aria-label="Página atual"
+                class="btn-pagina">
+                {{ pagina }}
+              </button>
+            }
+          }
+        </div>
+
+        <button
+          (click)="irParaPagina(paginaAtual + 1)"
+          [disabled]="paginaAtual === totalPaginas"
+          aria-label="Próxima página"
+          class="btn-nav">
+          Próximo →
+        </button>
+      </div>
+    }
+  }
+</div>

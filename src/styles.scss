@@ -1,1 +1,49 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --vermelho: #cc0000;
+  --vermelho-escuro: #990000;
+  --amarelo: #ffcb05;
+  --azul: #3b4cca;
+  --branco: #ffffff;
+  --cinza-claro: #f5f5f5;
+  --cinza: #e0e0e0;
+  --texto: #1a1a2e;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--cinza-claro);
+  color: var(--texto);
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+app-login {
+  flex: 1;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+main > * {
+  flex: 1;
+}

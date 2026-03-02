@@ -1,0 +1,180 @@
+.detalhe-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.loading {
+  text-align: center;
+  padding: 64px;
+  color: #666;
+}
+
+.btn-voltar {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--vermelho);
+  text-decoration: none;
+  font-weight: 600;
+  transition: gap 0.2s;
+
+  &:hover { opacity: 0.75; }
+}
+
+.card-principal {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lado-imagem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  color: white;
+  text-align: center;
+  position: relative;
+
+  .numero {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0.7;
+  }
+
+  img {
+    width: 200px;
+    height: 200px;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+  }
+
+  h1 {
+    text-transform: capitalize;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-top: 12px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+}
+
+.tipos {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+
+  .badge-tipo {
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.4);
+    text-transform: capitalize;
+  }
+}
+
+.lado-info {
+  background: white;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.medidas {
+  display: flex;
+  gap: 24px;
+
+  .medida {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .label {
+      font-size: 0.75rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .valor {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--texto);
+    }
+  }
+}
+
+.secao {
+  h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #999;
+    margin-bottom: 12px;
+  }
+}
+
+.habilidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .badge-habilidade {
+    padding: 6px 14px;
+    background: var(--cinza-claro);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    color: var(--texto);
+  }
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat {
+  .stat-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+
+    .stat-nome {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .stat-valor {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--texto);
+    }
+  }
+
+  .stat-barra {
+    height: 6px;
+    background: var(--cinza);
+    border-radius: 4px;
+    overflow: hidden;
+
+    .stat-progresso {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+  }
+}
